@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Authorization callback</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="font-family:ui-monospace,monospace;max-width:720px;margin:24px auto;padding:0 12px;line-height:1.5">
+<h1 style="font-family:system-ui,sans-serif">Authorization received</h1>
+<p style="font-family:system-ui,sans-serif">Send this page, or the code below, back to the assistant.</p>
+<h2 style="font-family:system-ui,sans-serif;font-size:16px">code</h2>
+<pre id="code" style="background:#f2f2f2;padding:12px;word-break:break-all;white-space:pre-wrap"></pre>
+<h2 style="font-family:system-ui,sans-serif;font-size:16px">state</h2>
+<pre id="state" style="background:#f2f2f2;padding:12px;word-break:break-all;white-space:pre-wrap"></pre>
+<h2 style="font-family:system-ui,sans-serif;font-size:16px">full query</h2>
+<pre id="full" style="background:#f2f2f2;padding:12px;word-break:break-all;white-space:pre-wrap"></pre>
+<script>
+var q = new URLSearchParams(window.location.search);
+document.getElementById('code').textContent = q.get('code') || '(no code)';
+document.getElementById('state').textContent = q.get('state') || '(no state)';
+document.getElementById('full').textContent = window.location.search || '(empty)';
+</script>
+</body></html>
